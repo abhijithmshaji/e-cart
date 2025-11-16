@@ -1,0 +1,17 @@
+<div class="container mt-4"><button class="btn btn-warning" (click)="onBack()">back</button></div>
+<h1 class="d-flex justify-content-center mt-4">
+  {{ isEditMode ? 'Update Category' : 'Add Category' }}
+</h1>
+<div class="d-flex justify-content-center mt-5">
+  <form class="card p-4 col-6">
+    <mat-form-field class="w-100">
+      <mat-label>Name</mat-label>
+      <input matInput [(ngModel)]="name" placeholder="Name" name="name" />
+    </mat-form-field>
+    <div class="d-flex justify-content-center mt-2">
+      <button type="button" class="btn btn-primary" (click)="onSubmit()">
+        {{ isEditMode ? 'Update' : 'Submit' }}
+      </button>
+    </div>
+  </form>
+</div>

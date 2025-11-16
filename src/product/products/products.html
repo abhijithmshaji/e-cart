@@ -1,0 +1,32 @@
+<div class="product-container">
+  @for (product of products; track product._id) {
+    <div class="product-card">
+      <div class="image-wrapper">
+        <img [src]="product.images[0]" [alt]="product.name" />
+
+        @if (product.isNew) {
+          <span class="badge new">New</span>
+        }
+
+        @if (product.isFeatured) {
+          <span class="badge featured">Featured</span>
+        }
+      </div>
+
+      <div class="product-info">
+        <h2 class="product-name">{{ product.name }}</h2>
+        <p class="product-short">{{ product.shortDescription }}</p>
+
+        <div class="price-section">
+          <span class="price">₹{{ product.price - product.discount  }}</span>
+          <span class="old-price">₹{{ product.price  }}</span>
+          <span class="discount">-₹{{ product.discount }}</span>
+        </div>
+
+        <button class="btn-buy">Buy Now</button>
+      </div>
+    </div>
+  }
+</div>
+
+

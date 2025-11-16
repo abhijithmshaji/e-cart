@@ -1,0 +1,135 @@
+.home-container {
+  display: flex;
+  gap: 30px;
+  padding: 20px;
+
+  .sidebar {
+    width: 250px;
+    border-right: 1px solid #ddd;
+    padding-right: 20px;
+
+    .categories {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+
+      .category {
+        padding: 12px 0;
+        font-size: 15px;
+        cursor: pointer;
+        position: relative;
+
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+
+        .arrow {
+          font-size: 14px;
+          opacity: 0.7;
+        }
+
+        &:hover {
+          color: #d70000;
+        }
+
+        .submenu {
+          display: none;
+          list-style: none;
+          padding-left: 15px;
+          margin-top: 10px;
+
+          li {
+            padding: 6px 0;
+            font-size: 14px;
+
+            &:hover {
+              color: #d70000;
+            }
+          }
+        }
+
+        &:hover .submenu {
+          display: block;
+        }
+      }
+    }
+  }
+
+  .banner {
+    flex: 1;
+
+    .slider {
+      position: relative;
+      width: 100%;
+      height: 350px;
+      overflow: hidden;
+      border-radius: 8px;
+
+      .slide {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        transition: opacity 0.5s ease-in-out;
+
+        img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+        }
+
+        .slide-content {
+          position: absolute;
+          left: 40px;
+          top: 60px;
+          color: white;
+
+          h4 {
+            font-size: 18px;
+            opacity: 0.8;
+          }
+
+          h1 {
+            margin-top: 8px;
+            font-size: 32px;
+            font-weight: 700;
+          }
+
+          button {
+            margin-top: 15px;
+            background: white;
+            border: none;
+            padding: 8px 16px;
+            font-weight: 600;
+            border-radius: 4px;
+            cursor: pointer;
+          }
+        }
+
+        &.active {
+          opacity: 1;
+        }
+      }
+
+      .dots {
+        position: absolute;
+        bottom: 15px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 8px;
+
+        .dot {
+          width: 10px;
+          height: 10px;
+          border-radius: 50%;
+          background: #ccc;
+          cursor: pointer;
+
+          &.active {
+            background: #d70000;
+          }
+        }
+      }
+    }
+  }
+}
